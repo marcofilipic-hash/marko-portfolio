@@ -355,6 +355,27 @@ nav a:hover { font-weight: 600; color: var(--fg); }
   white-space: nowrap;
   line-height: 1.5;
 }
+.hero-watif {
+  display: inline-block;
+  margin-top: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--fg-secondary);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease;
+}
+.hero-watif:hover { color: var(--fg); }
+.hero-watif-logo {
+  display: inline-block;
+  height: 0.75em;
+  width: auto;
+  vertical-align: baseline;
+  position: relative;
+  top: -0.03em;
+  margin: 0 0.15em;
+}
 
 
 /* ---- Section Labels ---- */
@@ -1470,7 +1491,8 @@ footer {
     font-size: 1.75rem;
   }
 
-  .hero .subtitle {
+  .hero .subtitle,
+  .hero-watif {
     text-align: left;
     max-width: none;
     font-size: 0.85rem;
@@ -1652,6 +1674,7 @@ footer {
       <h1><span class="hero-word hw1">Where material</span><br><span class="hero-word hw2">meets</span><br><span class="hero-word hw3">intention.</span></h1>
     </div>
     <p class="subtitle">From idea to <span style="color:var(--fg)">production-ready</span> design.</p>
+    <a href="https://watif.design" target="_blank" rel="noopener" class="hero-watif">Co-Founder <img src="images/watif-wordmark.svg" alt="watif" class="hero-watif-logo"> →</a>
   </section>
 </div>
 
