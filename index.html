@@ -291,10 +291,21 @@ nav a:hover { font-weight: 600; color: var(--fg); }
 /* ---- Scroll Reveal ---- */
 .reveal {
   opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- Cinematographic Card Reveal ---- */
+.project-card {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.8s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.project-card.visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -2374,6 +2385,33 @@ const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
 }, { threshold: 0.15 });
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// Cinematographic card stagger
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const cards = Array.from(document.querySelectorAll('.project-card'));
+      const idx = cards.indexOf(e.target);
+      setTimeout(() => e.target.classList.add('visible'), idx * 120);
+      cardObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.project-card').forEach(el => cardObserver.observe(el));
+
+// Hero fade + scale on scroll
+const heroSection = document.querySelector('.hero');
+if (heroSection) {
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const heroH = heroSection.offsetHeight + 100;
+    if (scrollY < heroH) {
+      const p = scrollY / heroH;
+      heroSection.style.opacity = 1 - p * 0.85;
+      heroSection.style.transform = 'scale(' + (1 - p * 0.05) + ')';
+    }
+  }, { passive: true });
+}
 
 // Close mobile nav on link click
 document.querySelectorAll('nav a').forEach(a => {
