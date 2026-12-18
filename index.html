@@ -171,25 +171,25 @@ a:focus-visible {
   margin: 0 auto;
 }
 
-/* ---- Header ---- */
+/* ---- Header (overlay hamburger) ---- */
 header {
-  position: sticky;
+  position: fixed;
   top: env(safe-area-inset-top, 0px);
-  z-index: 5;
-  background: var(--bg);
-  padding-block: var(--space-sm);
-  transition: background 0.3s ease, box-shadow 0.3s ease;
-}
-header.scrolled {
-  background: var(--bg);
-  box-shadow: 0 1px 0 var(--overlay-light);
+  left: 0; right: 0;
+  z-index: 20;
+  padding: var(--space-sm);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  pointer-events: none;
 }
 
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
+  max-width: 1400px;
+  margin: 0 auto;
+  pointer-events: auto;
 }
 
 .site-name {
@@ -203,39 +203,9 @@ header.scrolled {
 }
 .site-name:hover { color: var(--fg); }
 
-nav {
-  display: flex;
-  gap: var(--space-md);
-  align-items: center;
-}
-
-nav a {
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  font-weight: 400;
-  color: var(--fg-secondary);
-  text-decoration: none;
-  transition: color 0.2s ease;
-  letter-spacing: 0.01em;
-  cursor: pointer;
-  padding: 0.5rem 0.25rem;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
-nav a::after {
-  content: attr(data-text);
-  font-weight: 600;
-  display: block;
-  height: 0;
-  overflow: hidden;
-  visibility: hidden;
-}
-nav a:hover { font-weight: 600; color: var(--fg); }
-
-/* ---- Hamburger ---- */
+/* ---- Hamburger (always visible) ---- */
 .menu-toggle {
-  display: none;
+  display: flex;
   background: none;
   border: none;
   cursor: pointer;
@@ -246,11 +216,11 @@ nav a:hover { font-weight: 600; color: var(--fg); }
   justify-content: center;
   flex-direction: column;
   gap: 5px;
-  z-index: 11;
+  z-index: 21;
 }
 .menu-toggle span {
   display: block;
-  width: 20px;
+  width: 22px;
   height: 2px;
   background: var(--fg);
   border-radius: 1px;
@@ -263,30 +233,40 @@ nav a:hover { font-weight: 600; color: var(--fg); }
   transform: translateY(-3.5px) rotate(-45deg);
 }
 
-@media (max-width: 768px) {
-  .menu-toggle { display: flex; }
-  nav {
-    position: fixed;
-    inset: 0;
-    background: var(--bg);
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: var(--space-md);
-    z-index: 10;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-  .nav-open nav {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  nav a {
-    font-size: 1.25rem;
-    font-weight: 500;
-  }
+/* ---- Nav overlay ---- */
+nav {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-md);
+  z-index: 19;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
 }
+.nav-open nav {
+  opacity: 1;
+  pointer-events: auto;
+}
+nav a {
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--fg);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  padding: 0.5rem 0.25rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+nav a:hover { color: var(--accent); }
 
 /* ---- Scroll Reveal ---- */
 .reveal {
@@ -310,22 +290,29 @@ nav a:hover { font-weight: 600; color: var(--fg); }
   transform: translateY(0);
 }
 
-/* ---- Hero ---- */
+/* ---- Hero (full viewport) ---- */
 .hero {
-  padding-block: var(--space-xl) var(--space-lg);
+  min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--space-lg);
+  gap: 0;
   align-items: center;
 }
 
+.hero-text {
+  padding: var(--space-xl) var(--space-lg) var(--space-xl) 0;
+}
+
 .hero-image {
-  width: 100%;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
+  position: relative;
 }
 .hero-image img {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
   object-fit: cover;
   opacity: 0;
@@ -1659,11 +1646,18 @@ footer {
   .ed-featured-name { font-size: 1.3rem; }
 
   .hero {
-    padding-block: var(--space-lg) var(--space-md);
+    min-height: auto;
     grid-template-columns: 1fr;
-    gap: var(--space-md);
+    gap: 0;
   }
-  .hero-image { order: -1; }
+  .hero-text {
+    padding: var(--space-lg) 0 var(--space-md);
+    order: 2;
+  }
+  .hero-image {
+    height: 50vh;
+    order: 1;
+  }
 
   .hero h1 {
     font-size: 1.75rem;
@@ -1846,7 +1840,7 @@ footer {
 <!-- Hero -->
 <div class="container">
   <section class="hero">
-    <div>
+    <div class="hero-text">
       <p class="hero-role">Industrial Designer, Co-Founder of <a href="https://watif.design" target="_blank" rel="noopener" class="hero-watif-link"><strong>Watif</strong></a> & <a href="https://borde.studio" target="_blank" rel="noopener" class="hero-watif-link"><strong>Borde</strong></a></p>
       <h1><span class="hero-word hw1">Where material</span><br><span class="hero-word hw2">meets</span><br><span class="hero-word hw3">intention.</span></h1>
       <p class="subtitle">From idea to <span style="color:var(--fg)">production-ready</span> design.</p>
