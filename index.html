@@ -233,9 +233,10 @@ nav a::after {
 }
 nav a:hover { font-weight: 600; color: var(--fg); }
 
-/* ---- Hamburger ---- */
+/* ---- Burger Menu (always visible) ---- */
+.header-inner { position: relative; }
 .menu-toggle {
-  display: none;
+  display: flex;
   background: none;
   border: none;
   cursor: pointer;
@@ -245,48 +246,50 @@ nav a:hover { font-weight: 600; color: var(--fg); }
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
   z-index: 11;
 }
-.menu-toggle span {
-  display: block;
-  width: 20px;
-  height: 2px;
-  background: var(--fg);
-  border-radius: 1px;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+.menu-toggle .bun-top {
+  display: block; width: 22px; height: 3px;
+  background: var(--fg); border-radius: 3px 3px 0 0;
+  transition: transform 0.3s, opacity 0.3s, border-radius 0.3s;
 }
-.nav-open .menu-toggle span:first-child {
-  transform: translateY(3.5px) rotate(45deg);
+.menu-toggle .patty {
+  display: block; width: 16px; height: 2.5px;
+  background: var(--accent); border-radius: 1px;
+  transition: transform 0.3s, opacity 0.3s;
 }
-.nav-open .menu-toggle span:last-child {
-  transform: translateY(-3.5px) rotate(-45deg);
+.menu-toggle .bun-bottom {
+  display: block; width: 22px; height: 3px;
+  background: var(--fg); border-radius: 0 0 3px 3px;
+  transition: transform 0.3s, opacity 0.3s, border-radius 0.3s;
 }
+.nav-open .menu-toggle .bun-top { transform: translateY(5.5px) rotate(45deg); border-radius: 1px; }
+.nav-open .menu-toggle .patty { opacity: 0; transform: scaleX(0); }
+.nav-open .menu-toggle .bun-bottom { transform: translateY(-5.5px) rotate(-45deg); border-radius: 1px; }
 
-@media (max-width: 768px) {
-  .menu-toggle { display: flex; }
-  nav {
-    position: fixed;
-    inset: 0;
-    background: var(--bg);
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: var(--space-md);
-    z-index: 10;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-  .nav-open nav {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  nav a {
-    font-size: 1.25rem;
-    font-weight: 500;
-  }
+nav {
+  display: none;
 }
+.nav-open nav {
+  display: flex;
+  position: absolute;
+  top: 100%; right: 0;
+  background: var(--bg);
+  box-shadow: 0 4px 20px rgba(28,26,23,0.1);
+  flex-direction: column;
+  padding: var(--space-sm) var(--space-md);
+  gap: 4px;
+  min-width: 160px;
+  z-index: 10;
+}
+nav a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 8px 0;
+  display: block;
+}
+nav a:hover { color: var(--accent); }
 
 /* ---- Scroll Reveal ---- */
 .reveal {
@@ -299,14 +302,9 @@ nav a:hover { font-weight: 600; color: var(--fg); }
   transform: translateY(0);
 }
 
-/* ---- Hero ---- */
+/* ---- Hero (legacy, hidden — now in coverflow overlay) ---- */
 .hero {
-  padding-block: var(--space-xl) var(--space-lg);
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-lg);
-  flex-wrap: wrap;
+  display: none;
 }
 
 .hero-role {
@@ -430,17 +428,130 @@ nav a:hover { font-weight: 600; color: var(--fg); }
   .award-logo { height: 96px; }
 }
 
-/* ---- Project Grid ---- */
+/* ---- Cover Flow ---- */
 .projects-section {
-  padding-block-end: var(--space-xl);
+  background: #111110;
+  padding: 0;
+  margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+.coverflow-wrap {
+  position: relative;
+  height: 80vh;
+  min-height: 500px;
+  perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+/* Studio depth */
+.coverflow-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 60%, rgba(180,170,155,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse at 50% 100%, rgba(80,70,55,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 0%, rgba(40,35,28,0.3) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
 }
 
+/* Hero overlay on coverflow */
+.cf-hero-overlay {
+  position: absolute;
+  bottom: 48px;
+  left: 32px;
+  z-index: 15;
+  pointer-events: none;
+}
+.cf-hero-overlay h2 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: #F5F2EC;
+}
+.cf-hero-sub {
+  font-size: 0.9rem;
+  color: #F5F2EC;
+  margin-top: 10px;
+  opacity: 0.6;
+  font-weight: 400;
+}
+
+.cf-card {
+  position: absolute;
+  width: min(600px, 48vw);
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+.cf-card:hover { filter: brightness(1.03); }
+
+.cf-card img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  display: block;
+  object-fit: cover;
+}
+
+.cf-card-info {
+  padding: 10px 4px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  text-align: center;
+}
+.cf-card.center .cf-card-info { opacity: 1; }
+.cf-card-name {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #F5F2EC;
+}
+.cf-card-type {
+  font-size: 0.7rem;
+  color: #6b665e;
+  margin-top: 2px;
+}
+
+.cf-nav {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  width: 40px; height: 40px;
+  border: 1px solid rgba(245,242,236,0.15);
+  background: rgba(17,17,16,0.6);
+  backdrop-filter: blur(8px);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 20;
+  transition: border-color 0.2s;
+}
+.cf-nav:hover { border-color: rgba(245,242,236,0.3); }
+.cf-nav svg {
+  width: 16px; height: 16px;
+  stroke: #F5F2EC; fill: none;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.cf-prev { left: 16px; }
+.cf-next { right: 16px; }
+
+@media (max-width: 768px) {
+  .cf-card { width: 60vw; }
+  .coverflow-wrap { height: 60vh; min-height: 380px; }
+  .cf-hero-overlay { bottom: 24px; left: 16px; }
+  .cf-hero-overlay h2 { font-size: 1.8rem; }
+}
+@media (max-width: 480px) {
+  .cf-card { width: 75vw; }
+}
+
+/* Legacy card styles for project detail */
 .project-card {
   position: relative;
   overflow: hidden;
@@ -1640,7 +1751,7 @@ footer {
   <div class="container header-inner">
     <a class="site-name" href="#" onclick="event.preventDefault(); goHome()">Marko Filipic</a>
     <button class="menu-toggle" onclick="document.body.classList.toggle('nav-open')" aria-label="Menu">
-      <span></span><span></span>
+      <span class="bun-top"></span><span class="patty"></span><span class="bun-bottom"></span>
     </button>
     <nav>
       <a href="#work" data-text="Work">Work</a>
@@ -1651,22 +1762,15 @@ footer {
   </div>
 </header>
 
-<!-- Hero -->
-<div class="container">
-  <section class="hero">
-    <div>
-      <p class="hero-role">Industrial Designer, Co-Founder of <a href="https://watif.design" target="_blank" rel="noopener" class="hero-watif-link"><strong>Watif</strong></a> & <a href="https://borde.studio" target="_blank" rel="noopener" class="hero-watif-link"><strong>Borde</strong></a></p>
-      <h1><span class="hero-word hw1">Where material</span><br><span class="hero-word hw2">meets</span><br><span class="hero-word hw3">intention.</span></h1>
-    </div>
-    <p class="subtitle">From idea to <span style="color:var(--fg)">production-ready</span> design.</p>
-  </section>
-</div>
-
-<!-- Projects Grid -->
+<!-- Cover Flow Hero -->
 <section id="work" class="projects-section">
-  <div class="container">
-    <div class="projects-grid" id="projectsGrid">
+  <div class="coverflow-wrap" id="coverflowWrap">
+    <div class="cf-hero-overlay">
+      <h2>Where<br>material<br>meets<br>intention.</h2>
+      <p class="cf-hero-sub">Industrial Designer · Co-Founder of <a href="https://watif.design" target="_blank" rel="noopener" style="color:inherit">Watif</a> & <a href="https://borde.studio" target="_blank" rel="noopener" style="color:inherit">Borde</a></p>
     </div>
+    <button class="cf-nav cf-prev" onclick="cfNav(-1)"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <button class="cf-nav cf-next" onclick="cfNav(1)"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></button>
   </div>
 </section>
 
@@ -2171,40 +2275,86 @@ const projects = [
   }
 ];
 
-// Build grid
-const grid = document.getElementById('projectsGrid');
-let currentSection = '';
-projects.forEach((p, i) => {
-  // Insert subtle section label when section changes
-  if (p.section && p.section !== currentSection) {
-    currentSection = p.section;
-    const labelRow = document.createElement('div');
-    labelRow.className = 'section-label-row';
-    labelRow.innerHTML = `<span class="section-label-text">${p.section}</span>`;
-    grid.appendChild(labelRow);
-  }
+// Build Cover Flow
+const cfWrap = document.getElementById('coverflowWrap');
+const cfCards = [];
+let cfCurrent = 0;
 
+projects.forEach((p, i) => {
   const card = document.createElement('div');
-  card.className = 'project-card';
-  card.tabIndex = 0;
-  card.setAttribute('role', 'button');
-  card.setAttribute('aria-label', `View ${p.name}`);
-  card.innerHTML = `
-    <img src="${p.img}" alt="${p.name} — ${p.type}" loading="${i < 6 ? 'eager' : 'lazy'}"${p.imgPosition ? ` style="object-position:${p.imgPosition}"` : ''}>
-    <div class="project-info">
-      <div class="project-name">${p.name}</div>
-      <div class="project-type">${p.type}</div>
-    </div>
-  `;
-  card.addEventListener('click', () => openProject(p));
-  card.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      openProject(p);
+  card.className = 'cf-card';
+  const img = document.createElement('img');
+  img.src = p.img;
+  img.alt = p.name + ' — ' + p.type;
+  img.loading = i < 5 ? 'eager' : 'lazy';
+  if (p.imgPosition) img.style.objectPosition = p.imgPosition;
+  const info = document.createElement('div');
+  info.className = 'cf-card-info';
+  info.innerHTML = '<div class="cf-card-name">' + p.name + '</div><div class="cf-card-type">' + p.type + '</div>';
+  card.appendChild(img);
+  card.appendChild(info);
+  card.addEventListener('click', () => {
+    if (i === cfCurrent) openProject(p);
+    else cfGoTo(i);
+  });
+  cfWrap.appendChild(card);
+  cfCards.push(card);
+});
+
+function cfLayout() {
+  const w = cfWrap.offsetWidth;
+  const cx = w / 2;
+  const cw = cfCards[0].offsetWidth || 500;
+  const gap = Math.min(cw * 0.4, 150);
+  cfCards.forEach((card, i) => {
+    const offset = i - cfCurrent;
+    card.classList.toggle('center', offset === 0);
+    if (offset === 0) {
+      card.style.left = (cx - cw / 2) + 'px';
+      card.style.transform = 'translateZ(0) rotateY(0deg) scale(1)';
+      card.style.zIndex = 10;
+      card.style.opacity = 1;
+    } else if (Math.abs(offset) <= 3) {
+      const sign = offset > 0 ? 1 : -1;
+      const dist = Math.abs(offset);
+      const x = cx - cw / 2 + sign * (cw * 0.52 + gap * dist);
+      card.style.left = x + 'px';
+      card.style.transform = 'translateZ(' + (-dist * 130) + 'px) rotateY(' + (-sign * 48) + 'deg) scale(' + (1 - dist * 0.07) + ')';
+      card.style.zIndex = 10 - dist;
+      card.style.opacity = 1 - dist * 0.2;
+    } else {
+      card.style.opacity = 0;
+      card.style.zIndex = 0;
     }
   });
-  grid.appendChild(card);
+}
+
+function cfGoTo(idx) {
+  cfCurrent = Math.max(0, Math.min(projects.length - 1, idx));
+  cfLayout();
+}
+function cfNav(dir) { cfGoTo(cfCurrent + dir); }
+
+document.addEventListener('keydown', (e) => {
+  if (document.getElementById('projectDetail').classList.contains('active')) return;
+  if (e.key === 'ArrowLeft') cfNav(-1);
+  if (e.key === 'ArrowRight') cfNav(1);
 });
+
+// Trackpad horizontal scroll
+let cfWheelCool = false;
+window.addEventListener('wheel', (e) => {
+  if (cfWheelCool || document.getElementById('projectDetail').classList.contains('active')) return;
+  const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  if (Math.abs(dx) > 15) {
+    cfNav(dx > 0 ? 1 : -1);
+    cfWheelCool = true;
+    setTimeout(() => { cfWheelCool = false; }, 400);
+  }
+}, { passive: true });
+
+cfLayout();
+window.addEventListener('resize', cfLayout);
 
 // Project detail
 function openProject(project) {
