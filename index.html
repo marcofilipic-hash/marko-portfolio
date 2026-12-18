@@ -475,6 +475,7 @@ nav a:hover { color: var(--accent); }
   cursor: pointer;
   transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   transform-style: preserve-3d;
+  overflow: hidden;
 }
 .cf-card:hover { filter: brightness(1.03); }
 
@@ -486,22 +487,26 @@ nav a:hover { color: var(--accent); }
 }
 
 .cf-card-info {
-  padding: 10px 4px;
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  padding: 16px 18px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
   opacity: 0;
   transition: opacity 0.4s ease;
-  text-align: center;
+  text-align: left;
+  pointer-events: none;
 }
 .cf-card.center .cf-card-info { opacity: 1; }
 .cf-card-name {
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: var(--fg);
+  color: #fff;
 }
 .cf-card-type {
-  font-size: 0.7rem;
-  color: var(--fg-muted);
-  margin-top: 2px;
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.6);
+  margin-top: 3px;
 }
 
 .cf-nav {
@@ -523,8 +528,8 @@ nav a:hover { color: var(--accent); }
   stroke: var(--fg); fill: none;
   stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
 }
-.cf-prev { left: 16px; }
-.cf-next { right: 16px; }
+.cf-prev { left: calc(50% - min(300px, 24vw) - 56px); }
+.cf-next { right: calc(50% - min(300px, 24vw) - 56px); }
 
 @media (max-width: 768px) {
   .cf-card { width: 60vw; }
@@ -2316,17 +2321,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') cfNav(1);
 });
 
-// Trackpad horizontal scroll
-let cfWheelCool = false;
-window.addEventListener('wheel', (e) => {
-  if (cfWheelCool || document.getElementById('projectDetail').classList.contains('active')) return;
-  const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-  if (Math.abs(dx) > 15) {
-    cfNav(dx > 0 ? 1 : -1);
-    cfWheelCool = true;
-    setTimeout(() => { cfWheelCool = false; }, 400);
-  }
-}, { passive: true });
+// Trackpad scroll removed — arrows and swipe only
 
 cfLayout();
 window.addEventListener('resize', cfLayout);
