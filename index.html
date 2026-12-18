@@ -446,17 +446,6 @@ nav a:hover { color: var(--accent); }
   max-width: 1400px;
   margin: 0 auto;
 }
-/* Studio depth */
-.coverflow-wrap::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 50% 60%, rgba(200,195,185,0.12) 0%, transparent 70%),
-    radial-gradient(ellipse at 50% 100%, rgba(180,170,155,0.08) 0%, transparent 50%);
-  pointer-events: none;
-  z-index: 0;
-}
 
 /* Hero overlay on coverflow */
 .cf-hero-overlay {
@@ -2310,8 +2299,8 @@ function cfLayout() {
       card.style.left = x + 'px';
       card.style.transform = 'translateZ(' + (-dist * 130) + 'px) rotateY(' + (-sign * 48) + 'deg) scale(' + (1 - dist * 0.07) + ')';
       card.style.zIndex = 10 - dist;
-      card.style.opacity = 1 - dist * 0.3;
-      card.style.filter = 'grayscale(1) brightness(0.9)';
+      card.style.opacity = 0.7 - dist * 0.2;
+      card.style.filter = 'grayscale(1) brightness(0.85)';
     } else {
       card.style.opacity = 0;
       card.style.zIndex = 0;
