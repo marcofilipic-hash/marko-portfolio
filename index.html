@@ -190,6 +190,7 @@ header {
   max-width: 1400px;
   margin: 0 auto;
   pointer-events: auto;
+  position: relative;
 }
 
 .site-name {
@@ -233,38 +234,38 @@ header {
   transform: translateY(-3.5px) rotate(-45deg);
 }
 
-/* ---- Nav overlay ---- */
+/* ---- Nav dropdown ---- */
 nav {
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  top: 100%;
+  right: 0;
   background: var(--bg);
+  box-shadow: 0 4px 20px rgba(28,26,23,0.1);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-md);
-  z-index: 19;
+  padding: var(--space-sm) var(--space-md);
+  gap: 4px;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s ease;
+  transform: translateY(-8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  min-width: 160px;
 }
 .nav-open nav {
   opacity: 1;
   pointer-events: auto;
+  transform: translateY(0);
 }
 nav a {
   font-family: var(--font-body);
-  font-size: 1.5rem;
+  font-size: 0.95rem;
   font-weight: 500;
   color: var(--fg);
   text-decoration: none;
   transition: color 0.2s ease;
-  letter-spacing: -0.01em;
   cursor: pointer;
-  padding: 0.5rem 0.25rem;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
+  padding: 8px 0;
+  display: block;
 }
 nav a:hover { color: var(--accent); }
 
@@ -301,7 +302,11 @@ nav a:hover { color: var(--accent); }
 }
 
 .hero-text {
-  padding: var(--space-xl) var(--space-lg) var(--space-xl) 0;
+  padding: var(--space-xl) var(--space-lg) var(--space-xl) max(16px, env(safe-area-inset-left, 0px));
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: 0;
+  padding-left: calc(max(16px, env(safe-area-inset-left, 0px)) + var(--space-md));
 }
 
 .hero-image {
@@ -1838,18 +1843,16 @@ footer {
 </header>
 
 <!-- Hero -->
-<div class="container">
-  <section class="hero">
-    <div class="hero-text">
-      <p class="hero-role">Industrial Designer, Co-Founder of <a href="https://watif.design" target="_blank" rel="noopener" class="hero-watif-link"><strong>Watif</strong></a> & <a href="https://borde.studio" target="_blank" rel="noopener" class="hero-watif-link"><strong>Borde</strong></a></p>
-      <h1><span class="hero-word hw1">Where material</span><br><span class="hero-word hw2">meets</span><br><span class="hero-word hw3">intention.</span></h1>
-      <p class="subtitle">From idea to <span style="color:var(--fg)">production-ready</span> design.</p>
-    </div>
-    <div class="hero-image">
-      <img src="images/hero.jpg" alt="Marko Filipic — Industrial Designer">
-    </div>
-  </section>
-</div>
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-role">Industrial Designer, Co-Founder of <a href="https://watif.design" target="_blank" rel="noopener" class="hero-watif-link"><strong>Watif</strong></a> & <a href="https://borde.studio" target="_blank" rel="noopener" class="hero-watif-link"><strong>Borde</strong></a></p>
+    <h1><span class="hero-word hw1">Where material</span><br><span class="hero-word hw2">meets</span><br><span class="hero-word hw3">intention.</span></h1>
+    <p class="subtitle">From idea to <span style="color:var(--fg)">production-ready</span> design.</p>
+  </div>
+  <div class="hero-image">
+    <img src="images/hero.jpg" alt="Marko Filipic — Industrial Designer">
+  </div>
+</section>
 
 <!-- Projects Grid -->
 <section id="work" class="projects-section">
