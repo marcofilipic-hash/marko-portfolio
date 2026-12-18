@@ -171,25 +171,25 @@ a:focus-visible {
   margin: 0 auto;
 }
 
-/* ---- Header (overlay hamburger) ---- */
+/* ---- Header ---- */
 header {
-  position: fixed;
+  position: sticky;
   top: env(safe-area-inset-top, 0px);
-  left: 0; right: 0;
-  z-index: 20;
-  padding: var(--space-sm);
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  pointer-events: none;
+  z-index: 5;
+  background: var(--bg);
+  padding-block: var(--space-sm);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+header.scrolled {
+  background: var(--bg);
+  box-shadow: 0 1px 0 var(--overlay-light);
 }
 
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1400px;
-  margin: 0 auto;
-  pointer-events: auto;
+  gap: var(--space-md);
   position: relative;
 }
 
@@ -204,7 +204,37 @@ header {
 }
 .site-name:hover { color: var(--fg); }
 
-/* ---- Burger Menu ---- */
+nav {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+nav a {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--fg-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  padding: 0.5rem 0.25rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+nav a::after {
+  content: attr(data-text);
+  font-weight: 600;
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+nav a:hover { font-weight: 600; color: var(--fg); }
+
+/* ---- Burger Menu (always visible) ---- */
 .menu-toggle {
   display: flex;
   background: none;
@@ -217,7 +247,7 @@ header {
   justify-content: center;
   flex-direction: column;
   gap: 3px;
-  z-index: 21;
+  z-index: 11;
 }
 .menu-toggle .bun-top {
   display: block;
@@ -225,11 +255,11 @@ header {
   height: 3px;
   background: var(--fg);
   border-radius: 3px 3px 0 0;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition: transform 0.3s ease, opacity 0.3s ease, border-radius 0.3s ease;
 }
 .menu-toggle .patty {
   display: block;
-  width: 18px;
+  width: 16px;
   height: 2.5px;
   background: var(--accent);
   border-radius: 1px;
@@ -241,7 +271,7 @@ header {
   height: 3px;
   background: var(--fg);
   border-radius: 0 0 3px 3px;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition: transform 0.3s ease, opacity 0.3s ease, border-radius 0.3s ease;
 }
 .nav-open .menu-toggle .bun-top {
   transform: translateY(5.5px) rotate(45deg);
@@ -256,40 +286,28 @@ header {
   border-radius: 1px;
 }
 
-/* ---- Nav dropdown ---- */
+/* Nav links hidden by default, dropdown on open */
 nav {
+  display: none;
+}
+.nav-open nav {
+  display: flex;
   position: absolute;
   top: 100%;
   right: 0;
   background: var(--bg);
   box-shadow: 0 4px 20px rgba(28,26,23,0.1);
-  display: flex;
   flex-direction: column;
   padding: var(--space-sm) var(--space-md);
   gap: 4px;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(-8px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
   min-width: 160px;
+  z-index: 10;
 }
-.nav-open nav {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-nav a {
-  font-family: var(--font-body);
+.nav-open nav a {
   font-size: 0.95rem;
   font-weight: 500;
-  color: var(--fg);
-  text-decoration: none;
-  transition: color 0.2s ease;
-  cursor: pointer;
   padding: 8px 0;
-  display: block;
 }
-nav a:hover { color: var(--accent); }
 
 /* ---- Scroll Reveal ---- */
 .reveal {
@@ -313,33 +331,20 @@ nav a:hover { color: var(--accent); }
   transform: translateY(0);
 }
 
-/* ---- Hero (full viewport) ---- */
+/* ---- Hero ---- */
 .hero {
-  min-height: 100vh;
-  min-height: 100dvh;
+  padding-block: var(--space-xl) var(--space-lg);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0;
+  gap: var(--space-lg);
   align-items: center;
-  max-width: 1400px;
-  margin: 0 auto;
-  position: relative;
-}
-
-.hero-text {
-  padding: var(--space-xl) var(--space-lg) var(--space-xl) 0;
 }
 
 .hero-image {
-  height: 100vh;
-  height: 100dvh;
+  width: 100%;
   overflow: hidden;
   position: relative;
-  /* Stretch to right edge of viewport */
-  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
-  margin-right: calc(-50vw + 50%);
-  width: calc(50vw);
-  justify-self: end;
+  aspect-ratio: 4/5;
 }
 .hero-slide {
   position: absolute;
@@ -353,9 +358,6 @@ nav a:hover { color: var(--accent); }
 }
 .hero-slide.active {
   opacity: 1;
-}
-.hero-slide:first-child {
-  animation: heroWordIn 0.8s ease 1.2s forwards;
 }
 
 .hero-role {
@@ -1685,18 +1687,11 @@ footer {
   .ed-featured-name { font-size: 1.3rem; }
 
   .hero {
-    min-height: auto;
+    padding-block: var(--space-lg) var(--space-md);
     grid-template-columns: 1fr;
-    gap: 0;
+    gap: var(--space-md);
   }
-  .hero-text {
-    padding: var(--space-lg) 0 var(--space-md);
-    order: 2;
-  }
-  .hero-image {
-    height: 50vh;
-    order: 1;
-  }
+  .hero-image { order: -1; }
 
   .hero h1 {
     font-size: 1.75rem;
@@ -1877,21 +1872,23 @@ footer {
 </header>
 
 <!-- Hero -->
-<section class="hero">
-  <div class="hero-text">
-    <p class="hero-role">Industrial Designer, Co-Founder of <a href="https://watif.design" target="_blank" rel="noopener" class="hero-watif-link"><strong>Watif</strong></a> & <a href="https://borde.studio" target="_blank" rel="noopener" class="hero-watif-link"><strong>Borde</strong></a></p>
-    <h1><span class="hero-word hw1">Where material</span><br><span class="hero-word hw2">meets</span><br><span class="hero-word hw3">intention.</span></h1>
-    <p class="subtitle">From idea to <span style="color:var(--fg)">production-ready</span> design.</p>
-  </div>
-  <div class="hero-image">
-    <img src="images/tiento-5.jpg" alt="Marko Filipic with Tiento lamp" class="hero-slide active">
-    <img src="images/graslei-rack.jpg" alt="Graslei wine rack" class="hero-slide">
-    <img src="images/encastre-5.jpg" alt="Encuentros collection" class="hero-slide">
-    <img src="images/pasos.jpg" alt="Pasos stool" class="hero-slide">
-    <img src="images/hero.jpg" alt="Tone chair detail" class="hero-slide">
-    <img src="images/porta-saumerio.jpg" alt="Incense holder" class="hero-slide" style="object-position:center bottom">
-  </div>
-</section>
+<div class="container">
+  <section class="hero">
+    <div>
+      <p class="hero-role">Industrial Designer, Co-Founder of <a href="https://watif.design" target="_blank" rel="noopener" class="hero-watif-link"><strong>Watif</strong></a> & <a href="https://borde.studio" target="_blank" rel="noopener" class="hero-watif-link"><strong>Borde</strong></a></p>
+      <h1><span class="hero-word hw1">Where material</span><br><span class="hero-word hw2">meets</span><br><span class="hero-word hw3">intention.</span></h1>
+      <p class="subtitle">From idea to <span style="color:var(--fg)">production-ready</span> design.</p>
+    </div>
+    <div class="hero-image">
+      <img src="images/tiento-4.jpg" alt="Tiento lamp detail" class="hero-slide active">
+      <img src="images/graslei-rack.jpg" alt="Graslei wine rack" class="hero-slide">
+      <img src="images/encastre-5.jpg" alt="Encuentros collection" class="hero-slide">
+      <img src="images/pasos.jpg" alt="Pasos stool" class="hero-slide">
+      <img src="images/hero.jpg" alt="Tone chair detail" class="hero-slide">
+      <img src="images/porta-saumerio.jpg" alt="Incense holder" class="hero-slide" style="object-position:center bottom">
+    </div>
+  </section>
+</div>
 
 <!-- Projects Grid -->
 <section id="work" class="projects-section">
@@ -2646,11 +2643,11 @@ document.querySelectorAll('.reveal, .ed-reveal, .ed-reveal-left, .ed-reveal-righ
 // Hero fade + scale on scroll
 const heroSection = document.querySelector('.hero');
 if (heroSection) {
-  window.addEventListener('scroll', function() {
-    var scrollY = window.scrollY;
-    var heroH = heroSection.offsetHeight + 100;
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const heroH = heroSection.offsetHeight + 100;
     if (scrollY < heroH) {
-      var p = scrollY / heroH;
+      const p = scrollY / heroH;
       heroSection.style.opacity = 1 - p * 0.85;
       heroSection.style.transform = 'scale(' + (1 - p * 0.05) + ')';
     }
