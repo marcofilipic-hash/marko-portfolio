@@ -436,10 +436,11 @@ nav a:hover { color: var(--accent); }
   position: relative;
   height: 80vh;
   min-height: 500px;
-  perspective: 1200px;
+  perspective: 1000px;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding-top: 40px;
   max-width: 1400px;
   margin: 0 auto;
 }
@@ -2292,12 +2293,12 @@ function cfLayout() {
     } else if (Math.abs(offset) <= 3) {
       const sign = offset > 0 ? 1 : -1;
       const dist = Math.abs(offset);
-      const x = cx - cw / 2 + sign * (cw * 0.52 + gap * dist);
+      const x = cx - cw / 2 + sign * (cw * 0.55 + gap * dist);
       card.style.left = x + 'px';
-      card.style.transform = 'translateZ(' + (-dist * 130) + 'px) rotateY(' + (-sign * 48) + 'deg) scale(' + (1 - dist * 0.07) + ')';
+      card.style.transform = 'translateZ(' + (-dist * 180) + 'px) rotateY(' + (-sign * 55) + 'deg) scale(' + (1 - dist * 0.08) + ')';
       card.style.zIndex = 10 - dist;
-      card.style.opacity = 0.7 - dist * 0.2;
-      card.style.filter = 'grayscale(1) brightness(0.85)';
+      card.style.opacity = 0.5 - dist * 0.15;
+      card.style.filter = 'grayscale(1) brightness(0.8)';
     } else {
       card.style.opacity = 0;
       card.style.zIndex = 0;
