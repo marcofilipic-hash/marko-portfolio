@@ -455,23 +455,183 @@ nav a:hover { font-weight: 600; color: var(--fg); }
   .award-logo { height: 96px; }
 }
 
-/* ---- Project Grid ---- */
+/* ---- Project Grid (legacy cards still used for trio) ---- */
 .projects-section {
-  padding-block-end: var(--space-xl);
+  padding-block-end: 0;
 }
 
 .projects-grid {
-  columns: 3;
-  column-gap: 20px;
+  /* Editorial layout — no columns, built by JS */
 }
 
+/* Editorial: Featured hero block */
+.ed-featured {
+  background: var(--bg-dark, #1C1A17);
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.ed-featured img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.ed-featured:hover img { transform: scale(1.03); }
+.ed-featured-label {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  z-index: 2;
+}
+.ed-featured-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.5vw, 3rem);
+  font-weight: 700;
+  color: #F5F2EC;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.ed-featured-type {
+  font-size: 0.85rem;
+  color: rgba(245,242,236,0.6);
+  margin-top: 6px;
+}
+.ed-featured::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(28,26,23,0.7) 0%, rgba(28,26,23,0.1) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Editorial: Split block */
+.ed-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 60vh;
+  cursor: pointer;
+  overflow: hidden;
+}
+.ed-split-image {
+  overflow: hidden;
+}
+.ed-split-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.ed-split:hover .ed-split-image img { transform: scale(1.03); }
+.ed-split-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 48px 48px 40px;
+}
+.ed-split-text h3 {
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.ed-split-text .ed-type {
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+  letter-spacing: 0.02em;
+  margin-bottom: 16px;
+}
+.ed-split-text p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--fg-secondary);
+  max-width: 400px;
+}
+.ed-split.reverse .ed-split-image { order: 2; }
+.ed-split.reverse .ed-split-text { order: 1; padding: 48px 40px 48px 48px; }
+.ed-split.dark { background: #1C1A17; color: #F5F2EC; }
+.ed-split.dark .ed-type { color: rgba(245,242,236,0.5); }
+.ed-split.dark p { color: rgba(245,242,236,0.7); }
+.ed-split.warm { background: #F5F2EC; }
+
+/* Editorial: Trio grid */
+.ed-trio {
+  padding: var(--space-lg) 0;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.ed-trio-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--fg-muted);
+  margin-bottom: 24px;
+  letter-spacing: 0.02em;
+}
+.ed-trio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.ed-trio-card {
+  cursor: pointer;
+  overflow: hidden;
+}
+.ed-trio-card img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.ed-trio-card:hover img { transform: scale(1.04); }
+.ed-trio-card h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 10px;
+  letter-spacing: -0.01em;
+}
+.ed-trio-card .ed-type {
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+  margin-top: 3px;
+}
+
+/* Scroll animations for editorial blocks */
+.ed-reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease, transform 1s cubic-bezier(0.16,1,0.3,1);
+}
+.ed-reveal.visible { opacity: 1; transform: translateY(0); }
+.ed-reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.8s ease, transform 1s cubic-bezier(0.16,1,0.3,1);
+}
+.ed-reveal-left.visible { opacity: 1; transform: translateX(0); }
+.ed-reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.8s ease, transform 1s cubic-bezier(0.16,1,0.3,1);
+}
+.ed-reveal-right.visible { opacity: 1; transform: translateX(0); }
+.ed-reveal-scale {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.8s ease, transform 1s cubic-bezier(0.16,1,0.3,1);
+}
+.ed-reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+/* Keep legacy card styles for detail view */
 .project-card {
   position: relative;
   overflow: hidden;
   cursor: pointer;
   background: var(--bg-alt);
-  break-inside: avoid;
-  margin-bottom: 20px;
 }
 
 .project-card img {
@@ -1400,9 +1560,14 @@ footer {
 
 /* ---- Responsive ---- */
 @media (max-width: 900px) {
-  .projects-grid {
-    columns: 2;
-  }
+  .ed-split { grid-template-columns: 1fr; min-height: auto; }
+  .ed-split-image { aspect-ratio: 4/3; }
+  .ed-split-text { padding: 32px 20px; }
+  .ed-split.reverse .ed-split-image { order: 1; }
+  .ed-split.reverse .ed-split-text { order: 2; padding: 32px 20px; }
+  .ed-trio-grid { grid-template-columns: repeat(2, 1fr); }
+  .ed-featured-label { bottom: 24px; left: 24px; }
+  .ed-featured img { aspect-ratio: 4/3; }
 
   .about-inner,
   .contact-inner {
@@ -1490,6 +1655,8 @@ footer {
     columns: 1;
     column-gap: 8px;
   }
+  .ed-trio-grid { grid-template-columns: 1fr; }
+  .ed-featured-name { font-size: 1.3rem; }
 
   .hero {
     padding-block: var(--space-lg) var(--space-md);
@@ -2199,40 +2366,77 @@ const projects = [
   }
 ];
 
-// Build grid
+// Build editorial layout
 const grid = document.getElementById('projectsGrid');
-let currentSection = '';
-projects.forEach((p, i) => {
-  // Insert subtle section label when section changes
-  if (p.section && p.section !== currentSection) {
-    currentSection = p.section;
-    const labelRow = document.createElement('div');
-    labelRow.className = 'section-label-row';
-    labelRow.innerHTML = `<span class="section-label-text">${p.section}</span>`;
-    grid.appendChild(labelRow);
-  }
+const bySlug = slug => projects.find(p => p.slug === slug);
 
-  const card = document.createElement('div');
-  card.className = 'project-card';
-  card.tabIndex = 0;
-  card.setAttribute('role', 'button');
-  card.setAttribute('aria-label', `View ${p.name}`);
-  card.innerHTML = `
-    <img src="${p.img}" alt="${p.name} — ${p.type}" loading="${i < 6 ? 'eager' : 'lazy'}"${p.imgPosition ? ` style="object-position:${p.imgPosition}"` : ''}>
-    <div class="project-info">
-      <div class="project-name">${p.name}</div>
-      <div class="project-type">${p.type}</div>
-    </div>
-  `;
-  card.addEventListener('click', () => openProject(p));
-  card.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      openProject(p);
-    }
+function makeClickable(el, p) {
+  el.style.cursor = 'pointer';
+  el.tabIndex = 0;
+  el.setAttribute('role', 'button');
+  el.setAttribute('aria-label', 'View ' + p.name);
+  el.addEventListener('click', () => openProject(p));
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProject(p); } });
+}
+
+function addFeatured(slug, extraClass) {
+  const p = bySlug(slug); if (!p) return;
+  const el = document.createElement('div');
+  el.className = 'ed-featured ed-reveal-scale' + (extraClass ? ' ' + extraClass : '');
+  el.innerHTML = '<img src="' + p.img + '" alt="' + p.name + '"' + (p.imgPosition ? ' style="object-position:' + p.imgPosition + '"' : '') + '><div class="ed-featured-label"><div class="ed-featured-name">' + p.name + '</div><div class="ed-featured-type">' + p.type + (p.awards ? ' · Award Winner' : '') + '</div></div>';
+  makeClickable(el, p);
+  grid.appendChild(el);
+}
+
+function addSplit(slug, opts) {
+  const p = bySlug(slug); if (!p) return;
+  const el = document.createElement('div');
+  const cls = ['ed-split'];
+  if (opts.reverse) cls.push('reverse');
+  if (opts.dark) cls.push('dark');
+  if (opts.warm) cls.push('warm');
+  el.className = cls.join(' ');
+  const desc = p.desc ? p.desc.split('\n')[0] : '';
+  const shortDesc = desc.length > 160 ? desc.substring(0, 157) + '...' : desc;
+  el.innerHTML = '<div class="ed-split-image ' + (opts.reverse ? 'ed-reveal-right' : 'ed-reveal-left') + '"><img src="' + p.img + '" alt="' + p.name + '"' + (p.imgPosition ? ' style="object-position:' + p.imgPosition + '"' : '') + '></div><div class="ed-split-text ' + (opts.reverse ? 'ed-reveal-left' : 'ed-reveal-right') + '"><div class="ed-type">' + p.type + '</div><h3>' + p.name + '</h3><p>' + shortDesc + '</p></div>';
+  makeClickable(el, p);
+  grid.appendChild(el);
+}
+
+function addTrio(slugs, label) {
+  const el = document.createElement('div');
+  el.className = 'ed-trio';
+  let html = label ? '<div class="ed-trio-label">' + label + '</div>' : '';
+  html += '<div class="ed-trio-grid">';
+  slugs.forEach((slug, i) => {
+    const p = bySlug(slug); if (!p) return;
+    html += '<div class="ed-trio-card ed-reveal" data-slug="' + slug + '" style="transition-delay:' + (i * 0.12) + 's"><img src="' + p.img + '" alt="' + p.name + '"' + (p.imgPosition ? ' style="object-position:' + p.imgPosition + '"' : '') + '><h4>' + p.name + '</h4><div class="ed-type">' + p.type + '</div></div>';
   });
-  grid.appendChild(card);
-});
+  html += '</div>';
+  el.innerHTML = html;
+  el.querySelectorAll('.ed-trio-card').forEach(card => {
+    const p = bySlug(card.dataset.slug);
+    if (p) makeClickable(card, p);
+  });
+  grid.appendChild(el);
+}
+
+// — Furniture & Objects —
+addFeatured('encastre');
+addTrio(['pasos', 'incense-holder', 'graslei-rack'], 'Furniture & Objects');
+addSplit('tiento', { warm: true });
+addTrio(['torii', 'wood-experiments', 'round-stool']);
+addSplit('spring-shelf', { dark: true, reverse: true });
+addSplit('tone-chair', { warm: true });
+
+// — Consumer Products —
+addFeatured('nobi');
+addTrio(['augur-spectr', 'portal', 'quito'], 'Consumer Products');
+addSplit('pioneer', { reverse: true });
+addTrio(['muji', 'cube-speaker', 'enexor']);
+
+// — Rendering & Exploration —
+addTrio(['aesop', 'fruit-rendering', 'vitamin-k'], 'Rendering & Exploration');
 
 // Project detail
 function openProject(project) {
@@ -2397,24 +2601,11 @@ function filmstripTap(thumb, src) {
   thumb.classList.add('active');
 }
 
-// Scroll reveal
+// Scroll reveal (editorial + legacy)
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
-}, { threshold: 0.15 });
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-// Cinematographic card stagger
-const cardObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      const cards = Array.from(document.querySelectorAll('.project-card'));
-      const idx = cards.indexOf(e.target);
-      setTimeout(() => e.target.classList.add('visible'), idx * 120);
-      cardObserver.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.1 });
-document.querySelectorAll('.project-card').forEach(el => cardObserver.observe(el));
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal, .ed-reveal, .ed-reveal-left, .ed-reveal-right, .ed-reveal-scale').forEach(el => revealObserver.observe(el));
 
 // Hero fade + scale on scroll
 const heroSection = document.querySelector('.hero');
