@@ -430,7 +430,7 @@ nav a:hover { color: var(--accent); }
 
 /* ---- Cover Flow ---- */
 .projects-section {
-  background: #111110;
+  background: var(--bg);
   padding: 0;
   margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
   padding-left: max(16px, env(safe-area-inset-left, 0px));
@@ -454,9 +454,8 @@ nav a:hover { color: var(--accent); }
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 60%, rgba(180,170,155,0.08) 0%, transparent 70%),
-    radial-gradient(ellipse at 50% 100%, rgba(80,70,55,0.12) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 0%, rgba(40,35,28,0.3) 0%, transparent 60%);
+    radial-gradient(ellipse at 50% 60%, rgba(200,195,185,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse at 50% 100%, rgba(180,170,155,0.08) 0%, transparent 50%);
   pointer-events: none;
   z-index: 0;
 }
@@ -474,11 +473,11 @@ nav a:hover { color: var(--accent); }
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1.05;
-  color: #F5F2EC;
+  color: var(--fg);
 }
 .cf-hero-sub {
   font-size: 0.9rem;
-  color: #F5F2EC;
+  color: var(--fg-secondary);
   margin-top: 10px;
   opacity: 0.6;
   font-weight: 400;
@@ -511,11 +510,11 @@ nav a:hover { color: var(--accent); }
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: #F5F2EC;
+  color: var(--fg);
 }
 .cf-card-type {
   font-size: 0.7rem;
-  color: #6b665e;
+  color: var(--fg-muted);
   margin-top: 2px;
 }
 
@@ -523,8 +522,8 @@ nav a:hover { color: var(--accent); }
   position: absolute;
   top: 50%; transform: translateY(-50%);
   width: 40px; height: 40px;
-  border: 1px solid rgba(245,242,236,0.15);
-  background: rgba(17,17,16,0.6);
+  border: 1px solid rgba(28,26,23,0.15);
+  background: rgba(255,255,255,0.7);
   backdrop-filter: blur(8px);
   border-radius: 50%;
   cursor: pointer;
@@ -532,10 +531,10 @@ nav a:hover { color: var(--accent); }
   z-index: 20;
   transition: border-color 0.2s;
 }
-.cf-nav:hover { border-color: rgba(245,242,236,0.3); }
+.cf-nav:hover { border-color: rgba(28,26,23,0.3); }
 .cf-nav svg {
   width: 16px; height: 16px;
-  stroke: #F5F2EC; fill: none;
+  stroke: var(--fg); fill: none;
   stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
 }
 .cf-prev { left: 16px; }
@@ -2321,7 +2320,7 @@ function cfLayout() {
       card.style.left = x + 'px';
       card.style.transform = 'translateZ(' + (-dist * 130) + 'px) rotateY(' + (-sign * 48) + 'deg) scale(' + (1 - dist * 0.07) + ')';
       card.style.zIndex = 10 - dist;
-      card.style.opacity = 1 - dist * 0.2;
+      card.style.opacity = 1 - dist * 0.35;
     } else {
       card.style.opacity = 0;
       card.style.zIndex = 0;
