@@ -299,10 +299,12 @@ nav a:hover { color: var(--accent); }
   grid-template-columns: 1fr 1fr;
   gap: 0;
   align-items: center;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
 }
 
 .hero-text {
-  padding: var(--space-xl) var(--space-lg) var(--space-xl) max(16px, env(safe-area-inset-left, 0px));
+  padding: var(--space-xl) var(--space-lg) var(--space-xl) 0;
+  max-width: 700px;
 }
 
 .hero-image {
@@ -311,12 +313,20 @@ nav a:hover { color: var(--accent); }
   overflow: hidden;
   position: relative;
 }
-.hero-image img {
+.hero-slide {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
   opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.hero-slide.active {
+  opacity: 1;
+}
+.hero-slide:first-child {
   animation: heroWordIn 0.8s ease 1.2s forwards;
 }
 
@@ -1846,7 +1856,12 @@ footer {
     <p class="subtitle">From idea to <span style="color:var(--fg)">production-ready</span> design.</p>
   </div>
   <div class="hero-image">
-    <img src="images/hero.jpg" alt="Marko Filipic — Industrial Designer">
+    <img src="images/tiento-5.jpg" alt="Marko Filipic with Tiento lamp" class="hero-slide active">
+    <img src="images/graslei-rack.jpg" alt="Graslei wine rack" class="hero-slide">
+    <img src="images/encastre-5.jpg" alt="Encuentros collection" class="hero-slide">
+    <img src="images/pasos.jpg" alt="Pasos stool" class="hero-slide">
+    <img src="images/hero.jpg" alt="Tone chair detail" class="hero-slide">
+    <img src="images/porta-saumerio.jpg" alt="Incense holder" class="hero-slide" style="object-position:center bottom">
   </div>
 </section>
 
@@ -2603,15 +2618,26 @@ document.querySelectorAll('.reveal, .ed-reveal, .ed-reveal-left, .ed-reveal-righ
 // Hero fade + scale on scroll
 const heroSection = document.querySelector('.hero');
 if (heroSection) {
-  window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY;
-    const heroH = heroSection.offsetHeight + 100;
+  window.addEventListener('scroll', function() {
+    var scrollY = window.scrollY;
+    var heroH = heroSection.offsetHeight + 100;
     if (scrollY < heroH) {
-      const p = scrollY / heroH;
+      var p = scrollY / heroH;
       heroSection.style.opacity = 1 - p * 0.85;
       heroSection.style.transform = 'scale(' + (1 - p * 0.05) + ')';
     }
   }, { passive: true });
+}
+
+// Hero slideshow
+var heroSlides = document.querySelectorAll('.hero-slide');
+if (heroSlides.length > 1) {
+  var currentSlide = 0;
+  setInterval(function() {
+    heroSlides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % heroSlides.length;
+    heroSlides[currentSlide].classList.add('active');
+  }, 4000);
 }
 
 // Close mobile nav on link click
