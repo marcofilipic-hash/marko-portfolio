@@ -245,18 +245,18 @@ nav a:hover { font-weight: 600; color: var(--fg); }
   z-index: 11;
 }
 .menu-toggle .bun-top {
-  display: block; width: 22px; height: 3px;
-  background: var(--fg); border-radius: 3px 3px 0 0;
+  display: block; width: 22px; height: 4px;
+  background: var(--fg); border-radius: 50% 50% 0 0;
   transition: transform 0.3s, opacity 0.3s, border-radius 0.3s;
 }
 .menu-toggle .patty {
-  display: block; width: 16px; height: 2.5px;
+  display: block; width: 18px; height: 2.5px;
   background: var(--accent); border-radius: 1px;
   transition: transform 0.3s, opacity 0.3s;
 }
 .menu-toggle .bun-bottom {
   display: block; width: 22px; height: 3px;
-  background: var(--fg); border-radius: 0 0 3px 3px;
+  background: var(--fg); border-radius: 0 0 40% 40%;
   transition: transform 0.3s, opacity 0.3s, border-radius 0.3s;
 }
 .nav-open .menu-toggle .bun-top { transform: translateY(5.5px) rotate(45deg); border-radius: 1px; }
@@ -470,6 +470,7 @@ nav a:hover { color: var(--accent); }
 
 .cf-card {
   position: absolute;
+  top: 50%;
   width: min(600px, 48vw);
   cursor: pointer;
   transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2284,7 +2285,7 @@ function cfLayout() {
     card.classList.toggle('center', offset === 0);
     card.style.left = '50%';
     if (offset === 0) {
-      card.style.transform = 'translateX(-50%) translateZ(0) rotateY(0deg) scale(1)';
+      card.style.transform = 'translate(-50%,-50%) translateZ(0) rotateY(0deg) scale(1)';
       card.style.zIndex = 10;
       card.style.opacity = 1;
       card.style.filter = 'grayscale(0) brightness(1)';
@@ -2292,7 +2293,7 @@ function cfLayout() {
       const sign = offset > 0 ? 1 : -1;
       const dist = Math.abs(offset);
       const shift = sign * (cw * 0.55 + gap * dist);
-      card.style.transform = 'translateX(calc(-50% + ' + shift + 'px)) translateZ(' + (-dist * 180) + 'px) rotateY(' + (-sign * 55) + 'deg) scale(' + (1 - dist * 0.08) + ')';
+      card.style.transform = 'translate(calc(-50% + ' + shift + 'px),-50%) translateZ(' + (-dist * 180) + 'px) rotateY(' + (-sign * 55) + 'deg) scale(' + (1 - dist * 0.08) + ')';
       card.style.zIndex = 10 - dist;
       card.style.opacity = 0.5 - dist * 0.15;
       card.style.filter = 'grayscale(1) brightness(0.8)';
