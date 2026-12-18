@@ -204,7 +204,7 @@ header {
 }
 .site-name:hover { color: var(--fg); }
 
-/* ---- Hamburger (always visible) ---- */
+/* ---- Burger Menu ---- */
 .menu-toggle {
   display: flex;
   background: none;
@@ -216,22 +216,44 @@ header {
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
   z-index: 21;
 }
-.menu-toggle span {
+.menu-toggle .bun-top {
   display: block;
   width: 22px;
-  height: 2px;
+  height: 3px;
   background: var(--fg);
+  border-radius: 3px 3px 0 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.menu-toggle .patty {
+  display: block;
+  width: 18px;
+  height: 2.5px;
+  background: var(--accent);
   border-radius: 1px;
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
-.nav-open .menu-toggle span:first-child {
-  transform: translateY(3.5px) rotate(45deg);
+.menu-toggle .bun-bottom {
+  display: block;
+  width: 22px;
+  height: 3px;
+  background: var(--fg);
+  border-radius: 0 0 3px 3px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
 }
-.nav-open .menu-toggle span:last-child {
-  transform: translateY(-3.5px) rotate(-45deg);
+.nav-open .menu-toggle .bun-top {
+  transform: translateY(5.5px) rotate(45deg);
+  border-radius: 1px;
+}
+.nav-open .menu-toggle .patty {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.nav-open .menu-toggle .bun-bottom {
+  transform: translateY(-5.5px) rotate(-45deg);
+  border-radius: 1px;
 }
 
 /* ---- Nav dropdown ---- */
@@ -299,11 +321,13 @@ nav a:hover { color: var(--accent); }
   grid-template-columns: 1fr 1fr;
   gap: 0;
   align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
 }
 
 .hero-text {
   padding: var(--space-xl) var(--space-lg) var(--space-xl) 0;
-  max-width: 700px;
 }
 
 .hero-image {
@@ -311,6 +335,11 @@ nav a:hover { color: var(--accent); }
   height: 100dvh;
   overflow: hidden;
   position: relative;
+  /* Stretch to right edge of viewport */
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  margin-right: calc(-50vw + 50%);
+  width: calc(50vw);
+  justify-self: end;
 }
 .hero-slide {
   position: absolute;
@@ -1836,7 +1865,7 @@ footer {
   <div class="container header-inner">
     <a class="site-name" href="#" onclick="event.preventDefault(); goHome()">Marko Filipic</a>
     <button class="menu-toggle" onclick="document.body.classList.toggle('nav-open')" aria-label="Menu">
-      <span></span><span></span>
+      <span class="bun-top"></span><span class="patty"></span><span class="bun-bottom"></span>
     </button>
     <nav>
       <a href="#work" data-text="Work">Work</a>
