@@ -173,14 +173,11 @@ a:focus-visible {
 
 /* ---- Header ---- */
 header {
-  position: absolute;
+  position: sticky;
   top: env(safe-area-inset-top, 0px);
-  left: 0; right: 0;
   z-index: 15;
   background: transparent;
-  padding: var(--space-sm);
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: var(--space-sm);
 }
 
 .header-inner {
