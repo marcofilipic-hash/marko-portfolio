@@ -1720,6 +1720,59 @@ footer {
   .ed-full-image { height: 60vh; }
 }
 
+/* ---- Projects Collage (B&W → Color, no gaps) ---- */
+.collage-section {
+  padding: var(--space-lg) 0 0;
+}
+.collage-section .section-title {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  margin-bottom: var(--space-md);
+}
+.collage-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+}
+.collage-item {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  cursor: pointer;
+}
+.collage-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+.collage-item:hover img {
+  filter: grayscale(0);
+  transform: scale(1.06);
+}
+.collage-item-info {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 12px;
+  background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.collage-item:hover .collage-item-info { opacity: 1; }
+.collage-item-name {
+  font-size: 0.8rem; font-weight: 600; color: #fff;
+}
+.collage-item-type {
+  font-size: 0.6rem; color: rgba(255,255,255,0.6); margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+  .collage-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 600px) {
+  .collage-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .project-card img {
     transition: none;
@@ -1807,33 +1860,22 @@ footer {
   <img src="images/encuentros-extra.jpg" alt="Encuentros — Overview" loading="lazy">
 </div>
 
-<!-- Projects Grid -->
-<section class="projects-section">
-  <div class="container">
-    <h2 class="section-title reveal" style="margin-bottom:var(--space-md)">More Work</h2>
-    <div class="projects-grid" id="projectsGrid">
-    </div>
-  </div>
-</section>
-
-<!-- Statement -->
+<!-- Statement (concise) -->
 <section class="statement">
   <div class="container statement-inner">
-    <h2 class="section-title reveal">Philosophy</h2>
     <div class="statement-text reveal">
       <p><span class="highlight">Objects that earn their place.</span></p>
-      <p>I make things shaped by materials, craft, and real constraints. Every project starts with something tangible: a piece of wood, a tube, a production limit, a question worth answering.</p>
-      <p>The work shown here spans personal experiments and professional projects — furniture, lamps, speakers, vessels, products. Each one is a conversation between what I wanted to say and what the material allowed.</p>
+      <p>Every project starts with something tangible — a piece of wood, a production limit, a question worth answering. If it doesn't earn its place, it goes.</p>
     </div>
   </div>
 </section>
 
-<!-- Process -->
+<!-- Process (concise) -->
 <section id="process" class="process">
   <div class="container process-layout">
       <h2 class="section-title reveal">How I Work</h2>
       <div class="process-text reveal">
-      <p class="process-intro"><span class="highlight">Every concept is born buildable.</span> I don't design ideas that look good on screen but die in the factory. From the first sketch, I'm already thinking about how it will be manufactured — that saves you time and money down the road.</p>
+      <p class="process-intro"><span class="highlight">Every concept is born buildable.</span> From the first sketch, I'm thinking about manufacturing. That saves time and money.</p>
       </div>
   </div>
   <div class="container">
@@ -1846,54 +1888,24 @@ footer {
       </div>
       <div class="process-cards reveal">
         <div class="process-card">
-          <div class="process-card-number">Phase 01</div>
+          <div class="process-card-number">01</div>
           <div class="process-card-title">Understand & Define</div>
-          <div class="process-card-desc">I listen, ask the right questions, study the market and materials, and build a clear roadmap. You'll know exactly what to expect before anything is designed.</div>
-          <div class="process-card-tags">
-            <span class="process-card-tag">Brief</span>
-            <span class="process-card-tag">Market Research</span>
-            <span class="process-card-tag">User Interviews</span>
-            <span class="process-card-tag">Factory Visits</span>
-            <span class="process-card-tag">Material Study</span>
-            <span class="process-card-tag">Roadmap</span>
-          </div>
+          <div class="process-card-desc">Brief, market research, material study, roadmap.</div>
         </div>
         <div class="process-card">
-          <div class="process-card-number">Phase 02</div>
+          <div class="process-card-number">02</div>
           <div class="process-card-title">Explore & Iterate</div>
-          <div class="process-card-desc">Sketches, mockups, early renders, and usage scenarios. Every concept is grounded in how it will actually be made. You pick the direction.</div>
-          <div class="process-card-tags">
-            <span class="process-card-tag">Sketches</span>
-            <span class="process-card-tag">Mockups</span>
-            <span class="process-card-tag">3D Drafts</span>
-            <span class="process-card-tag">User Journey</span>
-            <span class="process-card-tag">Usage Scenarios</span>
-            <span class="process-card-tag">Review</span>
-          </div>
+          <div class="process-card-desc">Sketches, mockups, 3D drafts, usage scenarios.</div>
         </div>
         <div class="process-card">
-          <div class="process-card-number">Phase 03</div>
+          <div class="process-card-number">03</div>
           <div class="process-card-title">Prototype & Visualize</div>
-          <div class="process-card-desc">The concept becomes physical. Rapid prototypes to test form and fit, and photorealistic renders for decks, marketing, or crowdfunding.</div>
-          <div class="process-card-tags">
-            <span class="process-card-tag">3D Printing</span>
-            <span class="process-card-tag">Scale Models</span>
-            <span class="process-card-tag">Functional Testing</span>
-            <span class="process-card-tag">Photorealistic Renders</span>
-            <span class="process-card-tag">Technical Drawings</span>
-          </div>
+          <div class="process-card-desc">Rapid prototypes, photorealistic renders, technical drawings.</div>
         </div>
         <div class="process-card">
-          <div class="process-card-number">Phase 04</div>
+          <div class="process-card-number">04</div>
           <div class="process-card-title">Manufacture & Launch</div>
-          <div class="process-card-desc">I work with manufacturers, refine for production, and support you through tooling and sourcing. The design doesn't end until it's real.</div>
-          <div class="process-card-tags">
-            <span class="process-card-tag">DFM</span>
-            <span class="process-card-tag">Tooling</span>
-            <span class="process-card-tag">Sourcing</span>
-            <span class="process-card-tag">Factory Follow-up</span>
-            <span class="process-card-tag">Production Files</span>
-          </div>
+          <div class="process-card-desc">DFM, tooling, sourcing, factory follow-up.</div>
         </div>
       </div>
   </div>
@@ -1908,13 +1920,18 @@ footer {
     </div>
     <div class="about-text reveal">
       <p>I make things — and I understand how they're made.</p>
-      <p>I grew up in a carpentry workshop in Argentina. Every resource counted. There were never big budgets, never spare parts. You learned to solve problems with what you had, and still make something worth keeping.</p>
-      <p>When you see how differently people around the world solve the same problems, you stop designing from assumptions and start designing from understanding.</p>
-      <p>Today I work between art and industry. My personal work is driven by material curiosity — wood, metal, ceramics. My professional work brings that same sensibility to products, furniture, and objects that need to be manufactured, sold, and lived with. Along the way, the projects I've been part of have been recognized with Red Dot (including Best of the Best), iF Design, Eurobike, MUSE, and European Product Design Awards — 10+ international awards between 2016 and 2025.</p>
-      <p class="services-paragraph"><strong>What I do for clients:</strong> Furniture design, product design, CMF (color, material, finish), 3D rendering, and prototyping. I take projects from first idea to production-ready files — or step in wherever the process needs me. If you're a brand looking for someone to develop a collection, a piece, or a product line, let's talk.</p>
-      <p>Based in Barcelona. Co-founder of <a href="https://watif.design" target="_blank" rel="noopener">Watif</a>.</p>
+      <p>I grew up in a carpentry workshop in Argentina where every resource counted. That taught me to solve problems with what's available and still make something worth keeping.</p>
+      <p>Today I work between art and industry — furniture, lamps, products, objects. 10+ international awards including Red Dot Best of the Best and iF Design.</p>
+      <p><strong>What I do:</strong> Furniture design, product design, CMF, 3D rendering, prototyping. From first idea to production-ready files.</p>
+      <p>Based in Barcelona. Co-founder of <a href="https://watif.design" target="_blank" rel="noopener">Watif</a> & <a href="https://borde.studio" target="_blank" rel="noopener">Borde</a>.</p>
     </div>
   </div>
+</section>
+
+<!-- Projects Collage -->
+<section class="collage-section">
+  <h2 class="section-title reveal">Work</h2>
+  <div class="collage-grid" id="collageGrid"></div>
 </section>
 
 <!-- Testimonials -->
@@ -2351,6 +2368,24 @@ projects.forEach((p, i) => {
   });
   grid.appendChild(card);
 });
+
+// Build collage (B&W → color)
+const collageGrid = document.getElementById('collageGrid');
+if (collageGrid) {
+  projects.forEach((p, i) => {
+    const item = document.createElement('div');
+    item.className = 'collage-item';
+    item.innerHTML = `
+      <img src="${p.img}" alt="${p.name}" loading="lazy"${p.imgPosition ? ` style="object-position:${p.imgPosition}"` : ''}>
+      <div class="collage-item-info">
+        <div class="collage-item-name">${p.name}</div>
+        <div class="collage-item-type">${p.type}</div>
+      </div>
+    `;
+    item.addEventListener('click', () => openProject(p));
+    collageGrid.appendChild(item);
+  });
+}
 
 // Project detail
 function openProject(project) {
