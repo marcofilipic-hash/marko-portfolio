@@ -2334,40 +2334,7 @@ const projects = [
   }
 ];
 
-// Build grid
-const grid = document.getElementById('projectsGrid');
-let currentSection = '';
-projects.forEach((p, i) => {
-  // Insert subtle section label when section changes
-  if (p.section && p.section !== currentSection) {
-    currentSection = p.section;
-    const labelRow = document.createElement('div');
-    labelRow.className = 'section-label-row';
-    labelRow.innerHTML = `<span class="section-label-text">${p.section}</span>`;
-    grid.appendChild(labelRow);
-  }
-
-  const card = document.createElement('div');
-  card.className = 'project-card';
-  card.tabIndex = 0;
-  card.setAttribute('role', 'button');
-  card.setAttribute('aria-label', `View ${p.name}`);
-  card.innerHTML = `
-    <img src="${p.img}" alt="${p.name} — ${p.type}" loading="${i < 6 ? 'eager' : 'lazy'}"${p.imgPosition ? ` style="object-position:${p.imgPosition}"` : ''}>
-    <div class="project-info">
-      <div class="project-name">${p.name}</div>
-      <div class="project-type">${p.type}</div>
-    </div>
-  `;
-  card.addEventListener('click', () => openProject(p));
-  card.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      openProject(p);
-    }
-  });
-  grid.appendChild(card);
-});
+// Old grid removed — collage replaces it
 
 // Build collage (B&W → color)
 const collageGrid = document.getElementById('collageGrid');
