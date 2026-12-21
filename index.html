@@ -1623,7 +1623,7 @@ footer {
 .ed-hero {
   position: relative;
   height: 100vh; height: 100dvh;
-  display: flex; align-items: flex-end;
+  display: flex; align-items: flex-start;
   overflow: hidden;
 }
 .ed-hero-img {
@@ -1633,12 +1633,12 @@ footer {
 }
 .ed-hero-overlay {
   position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 50%, transparent 100%);
+  background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.15) 40%, transparent 70%);
   pointer-events: none;
 }
 .ed-hero-content {
   position: relative; z-index: 2;
-  padding: 0 max(32px, env(safe-area-inset-left, 0px)) 64px;
+  padding: 80px max(32px, env(safe-area-inset-left, 0px)) 0;
   max-width: 700px;
 }
 .ed-hero-content h1 {
@@ -1716,8 +1716,7 @@ footer {
   .ed-split-img { min-height: 70vh; }
   .ed-split-img-inner { position: relative; height: 70vh; }
   .ed-split-text { padding: 48px 24px 64px; min-height: auto; }
-  .ed-hero { align-items: flex-start; }
-  .ed-hero-content { padding: 80px 24px 0; }
+  .ed-hero-content { padding: 72px 24px 0; }
   .ed-full-image { height: 60vh; }
 }
 
