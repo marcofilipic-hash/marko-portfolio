@@ -1720,6 +1720,19 @@ footer {
   .ed-full-image { height: 60vh; }
 }
 
+/* ---- Detail Strip ---- */
+.ed-strip {
+  width: 100%;
+  height: 35vh;
+  min-height: 200px;
+  overflow: hidden;
+  position: relative;
+}
+.ed-strip img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+}
+
 /* ---- Projects Collage (B&W → Color, no gaps) ---- */
 .collage-section {
   padding: var(--space-lg) 0 0;
@@ -1808,11 +1821,11 @@ footer {
 </header>
 
 <!-- Editorial Hero — Encuentros -->
-<section class="ed-hero" id="work">
+<section class="ed-hero light-cursor" id="work">
   <img src="images/encuentros-room.jpg" alt="Encuentros — Side table in a Barcelona studio" class="ed-hero-img">
   <div class="ed-hero-overlay"></div>
   <div class="ed-hero-content">
-    <h1><span class="hero-word hw1">Where material</span><br><span class="hero-word hw2">meets</span><br><span class="hero-word hw3">intention.</span></h1>
+    <h1><span class="hero-word hw1">Where materials</span><br><span class="hero-word hw2">meet</span><br><span class="hero-word hw3">intention.</span></h1>
     <p class="ed-hero-sub">Industrial Designer · Co-Founder of <a href="https://watif.design" target="_blank" rel="noopener">Watif</a> & <a href="https://borde.studio" target="_blank" rel="noopener">Borde</a></p>
   </div>
   <div class="ed-scroll-hint">Scroll</div>
@@ -1835,7 +1848,7 @@ footer {
 </section>
 
 <!-- Full-width image break -->
-<div class="ed-full-image">
+<div class="ed-full-image light-cursor">
   <img src="images/encuentros-table.jpg" alt="Encuentros — Table detail" loading="lazy">
 </div>
 
@@ -1856,11 +1869,14 @@ footer {
 </section>
 
 <!-- Extra image -->
-<div class="ed-full-image">
+<div class="ed-full-image light-cursor">
   <img src="images/encuentros-extra.jpg" alt="Encuentros — Overview" loading="lazy">
 </div>
 
-<!-- Statement (concise) -->
+<!-- Transition: corner detail strip + statement -->
+<div class="ed-strip light-cursor">
+  <img src="images/encuentros-corner.jpg" alt="Encuentros — Corner detail" loading="lazy">
+</div>
 <section class="statement">
   <div class="container statement-inner">
     <div class="statement-text reveal">
@@ -1930,7 +1946,6 @@ footer {
 
 <!-- Projects Collage -->
 <section class="collage-section">
-  <h2 class="section-title reveal">Work</h2>
   <div class="collage-grid" id="collageGrid"></div>
 </section>
 
@@ -2483,6 +2498,11 @@ function goHome() {
   document.getElementById('projectDetail').classList.remove('active');
   if (history.replaceState) {
     history.replaceState(null, '', window.location.pathname);
+  }
+  // Scroll to collage grid so user lands back where the projects are
+  const collage = document.querySelector('.collage-section');
+  if (collage) {
+    setTimeout(() => collage.scrollIntoView({ behavior: 'instant', block: 'start' }), 50);
   }
 }
 
