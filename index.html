@@ -1103,7 +1103,6 @@ footer {
 .testimonials {
   padding-block: var(--space-xl);
   background: var(--bg);
-  overflow: hidden;
 }
 .testimonials-inner {
   max-width: 1400px;
@@ -1119,10 +1118,13 @@ footer {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding: 8px max(16px, env(safe-area-inset-left, 0px));
+  scrollbar-width: thin;
+  scrollbar-color: var(--fg-muted) transparent;
+  padding: 8px max(16px, env(safe-area-inset-left, 0px)) 20px;
 }
-.testimonials-grid::-webkit-scrollbar { display: none; }
+.testimonials-grid::-webkit-scrollbar { height: 4px; }
+.testimonials-grid::-webkit-scrollbar-track { background: transparent; }
+.testimonials-grid::-webkit-scrollbar-thumb { background: var(--fg-muted); border-radius: 2px; }
 .testimonial {
   flex: 0 0 min(400px, 80vw);
   scroll-snap-align: start;
@@ -1918,7 +1920,7 @@ footer {
     </div>
     <div class="about-text reveal">
       <p>From sketch to factory floor.</p>
-      <p>I grew up in a carpentry workshop in Argentina where every resource counted. That taught me to solve problems with what's available and still make something worth keeping.</p>
+      <p>I grew up in a carpentry shop in Argentina. Trained as an electromechanical technician, then studied industrial design. Every resource counted — there were never big budgets. That taught me to solve problems with what's available and still make something worth keeping.</p>
       <p>Today I work between art and industry — furniture, lamps, products, objects. 10+ international awards including Red Dot Best of the Best and iF Design.</p>
       <p><strong>What I do:</strong> Furniture design, product design, CMF, 3D rendering, prototyping. From first idea to production-ready files.</p>
       <p>Based in Barcelona. Co-founder of <a href="https://watif.design" target="_blank" rel="noopener">Watif</a> & <a href="https://borde.studio" target="_blank" rel="noopener">Borde</a>.</p>
