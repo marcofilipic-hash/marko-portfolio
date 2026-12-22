@@ -1099,66 +1099,58 @@ footer {
   color: var(--fg-muted);
 }
 
-/* ---- Testimonials ---- */
+/* ---- Testimonials Carousel ---- */
 .testimonials {
   padding-block: var(--space-xl);
-  background: var(--bg-alt, #F5F5F5);
+  background: var(--bg);
+  overflow: hidden;
 }
-
 .testimonials-inner {
-  max-width: 900px;
+  max-width: 1400px;
   margin: 0 auto;
-  text-align: center;
 }
-
 .testimonials-inner .section-title {
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-md);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
 }
-
 .testimonials-grid {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 8px max(16px, env(safe-area-inset-left, 0px));
 }
-
+.testimonials-grid::-webkit-scrollbar { display: none; }
 .testimonial {
-  text-align: left;
-  padding: var(--space-sm) 0;
+  flex: 0 0 min(400px, 80vw);
+  scroll-snap-align: start;
+  background: var(--bg-alt, #F5F5F5);
+  border-radius: 12px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
-
 .testimonial blockquote {
-  font-size: 1.125rem;
-  line-height: 1.65;
+  font-size: 1rem;
+  line-height: 1.6;
   color: var(--fg);
   font-style: italic;
-  margin: 0;
-  padding: 0;
-  border: none;
+  margin: 0; padding: 0; border: none;
 }
-
 .testimonial .testimonial-meta {
-  margin-top: 0.75rem;
-  font-size: 0.875rem;
+  margin-top: 20px;
+  font-size: 0.8rem;
   color: var(--fg-muted);
   font-style: normal;
 }
-
 .testimonial .testimonial-stars {
   color: #E8A838;
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   letter-spacing: 2px;
-  margin-bottom: 0.5rem;
-}
-
-@media (min-width: 769px) {
-  .testimonials-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-md);
-  }
-  .testimonial:first-child {
-    grid-column: 1 / -1;
-  }
+  margin-bottom: 12px;
 }
 
 /* ---- Contact Form ---- */
@@ -1941,25 +1933,25 @@ footer {
 
 <!-- Testimonials -->
 <section class="testimonials">
-  <div class="container testimonials-inner">
+  <div class="testimonials-inner">
     <h2 class="section-title reveal">What Clients Say</h2>
     <div class="testimonials-grid">
-      <div class="testimonial reveal">
+      <div class="testimonial">
         <div class="testimonial-stars">★★★★★</div>
         <blockquote>"They don't just deliver a design. They create a complete brand experience with intention behind every detail. The final result is unique, elevated, and full of beauty. They exceeded my expectations in every way."</blockquote>
         <div class="testimonial-meta">— Product design & brand identity client · Marko with <a href="https://watif.design" target="_blank" rel="noopener">Watif</a></div>
       </div>
-      <div class="testimonial reveal">
+      <div class="testimonial">
         <div class="testimonial-stars">★★★★★</div>
         <blockquote>"From the start, it was clear they've done this before. A lot of their input was practical, experience-based guidance that helped move things forward faster."</blockquote>
         <div class="testimonial-meta">— Product development client · Marko with <a href="https://watif.design" target="_blank" rel="noopener">Watif</a></div>
       </div>
-      <div class="testimonial reveal">
+      <div class="testimonial">
         <div class="testimonial-stars">★★★★★</div>
         <blockquote>"An exceptional industrial designer who brought incredible creativity and precision to our project. His ability to transform ideas into innovative and functional designs is truly impressive."</blockquote>
         <div class="testimonial-meta">— Injection-molded product client</div>
       </div>
-      <div class="testimonial reveal">
+      <div class="testimonial">
         <div class="testimonial-stars">★★★★★</div>
         <blockquote>"It felt like they genuinely cared about doing good work and getting the details right. I truly can't say enough good things."</blockquote>
         <div class="testimonial-meta">— Product engineering client · Marko with <a href="https://watif.design" target="_blank" rel="noopener">Watif</a></div>
