@@ -1802,7 +1802,7 @@ footer {
 <!-- Header -->
 <header>
   <div class="container header-inner">
-    <a class="site-name" href="#" onclick="event.preventDefault(); goHome()">Marko Filipic</a>
+    <a class="site-name" href="#" onclick="event.preventDefault(); goTop()">Marko Filipic</a>
     <button class="menu-toggle" onclick="document.body.classList.toggle('nav-open')" aria-label="Menu">
       <span></span><span></span>
     </button>
@@ -2481,6 +2481,15 @@ function openProject(project) {
   if (history.replaceState) {
     history.replaceState({ project: project.slug }, '', '#project/' + project.slug);
   }
+}
+
+function goTop() {
+  document.getElementById('mainPage').style.display = '';
+  document.getElementById('projectDetail').classList.remove('active');
+  if (history.replaceState) {
+    history.replaceState(null, '', window.location.pathname);
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function goHome() {
