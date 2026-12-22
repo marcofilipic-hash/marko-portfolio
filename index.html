@@ -999,32 +999,44 @@ nav a:hover { font-weight: 600; color: var(--fg); }
 
 /* ---- About Section ---- */
 .about {
-  padding-block: var(--space-xl);
-  /* border removed — taste-skill: thin rules banned */
+  background: #1C1A17;
+  color: #F5F2EC;
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
 }
 
 .about-inner {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: var(--space-lg);
-  align-items: start;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 80vh;
 }
 
 .about-left {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  padding: 80px max(32px, 4vw);
   gap: var(--space-md);
 }
 
-.about-label {
-  padding-top: 0.4rem;
+.about-left .section-title {
+  color: #F5F2EC;
+}
+
+.about-photo-wrap {
+  position: relative;
+  overflow: hidden;
 }
 
 .about-photo {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  height: 100%;
   object-fit: cover;
+  object-position: center top;
   display: block;
+  min-height: 500px;
 }
 
 .about-text {
@@ -1033,12 +1045,24 @@ nav a:hover { font-weight: 600; color: var(--fg); }
 .about-text p {
   font-size: 1rem;
   line-height: 1.7;
-  color: var(--fg-secondary);
+  color: #B5AFA5;
+}
+.about-text p:first-child {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #F5F2EC;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
 }
 
 .about-text p + p {
   margin-top: var(--space-sm);
 }
+
+.about-text a { color: #C4653A; }
+.about-text a:hover { color: #D4956A; }
+
+.about-text strong { color: #F5F2EC; }
 
 /* ---- Footer ---- */
 footer {
@@ -1355,14 +1379,19 @@ footer {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .about-inner,
+  .about-inner {
+    grid-template-columns: 1fr;
+  }
+  .about-left {
+    padding: 48px 24px 32px;
+  }
+  .about-photo {
+    min-height: 400px;
+  }
+
   .contact-inner {
     grid-template-columns: 1fr;
     gap: var(--space-sm);
-  }
-
-  .about-photo {
-    max-width: 280px;
   }
 
   .hero h1 {
@@ -1569,13 +1598,6 @@ footer {
   .form-submit {
     width: 100%;
     text-align: center;
-  }
-
-  .about-inner {
-    gap: var(--space-sm);
-  }
-  .about-photo {
-    max-width: 200px;
   }
 
   .contact-inner {
@@ -1906,17 +1928,19 @@ footer {
 
 <!-- About -->
 <section id="about" class="about">
-  <div class="container about-inner">
+  <div class="about-inner">
     <div class="about-left">
       <h2 class="section-title reveal">About</h2>
-      <img src="images/tiento-about.jpg" alt="Marko Filipic working in the workshop" class="about-photo reveal" loading="lazy">
+      <div class="about-text reveal">
+        <p>From sketch to factory floor.</p>
+        <p>I grew up in a carpentry shop in Argentina. Trained as an electromechanical technician, then studied industrial design. Every resource counted — there were never big budgets. That taught me to solve problems with what's available and still make something worth keeping.</p>
+        <p>Today I work between art and industry — furniture, lamps, products, objects. 10+ international awards including Red Dot Best of the Best and iF Design.</p>
+        <p><strong>What I do:</strong> Furniture design, product design, CMF, 3D rendering, prototyping. From first idea to production-ready files.</p>
+        <p>Based in Barcelona. Co-founder of <a href="https://watif.design" target="_blank" rel="noopener">Watif</a> & <a href="https://borde.studio" target="_blank" rel="noopener">Borde</a>.</p>
+      </div>
     </div>
-    <div class="about-text reveal">
-      <p>From sketch to factory floor.</p>
-      <p>I grew up in a carpentry shop in Argentina. Trained as an electromechanical technician, then studied industrial design. Every resource counted — there were never big budgets. That taught me to solve problems with what's available and still make something worth keeping.</p>
-      <p>Today I work between art and industry — furniture, lamps, products, objects. 10+ international awards including Red Dot Best of the Best and iF Design.</p>
-      <p><strong>What I do:</strong> Furniture design, product design, CMF, 3D rendering, prototyping. From first idea to production-ready files.</p>
-      <p>Based in Barcelona. Co-founder of <a href="https://watif.design" target="_blank" rel="noopener">Watif</a> & <a href="https://borde.studio" target="_blank" rel="noopener">Borde</a>.</p>
+    <div class="about-photo-wrap">
+      <img src="images/marko-lamp-portrait.jpg" alt="Marko Filipic with Lámpara Tubo prototype" class="about-photo" loading="lazy">
     </div>
   </div>
 </section>
