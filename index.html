@@ -999,10 +999,8 @@ nav a:hover { font-weight: 600; color: var(--fg); }
 
 /* ---- About Section ---- */
 .about {
-  background: #1C1A17;
-  color: #F5F2EC;
-  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
-  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  background: var(--bg);
+  padding-block: var(--space-xl);
 }
 
 .about-inner {
@@ -1021,9 +1019,6 @@ nav a:hover { font-weight: 600; color: var(--fg); }
   gap: var(--space-md);
 }
 
-.about-left .section-title {
-  color: #F5F2EC;
-}
 
 .about-photo-wrap {
   position: relative;
@@ -1032,11 +1027,10 @@ nav a:hover { font-weight: 600; color: var(--fg); }
 
 .about-photo {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 1;
   object-fit: cover;
   object-position: center top;
   display: block;
-  min-height: 500px;
 }
 
 .about-text {
@@ -1045,12 +1039,12 @@ nav a:hover { font-weight: 600; color: var(--fg); }
 .about-text p {
   font-size: 1rem;
   line-height: 1.7;
-  color: #B5AFA5;
+  color: var(--fg-secondary);
 }
 .about-text p:first-child {
   font-size: 1.3rem;
   font-weight: 600;
-  color: #F5F2EC;
+  color: var(--fg);
   line-height: 1.3;
   margin-bottom: 0.5rem;
 }
@@ -1059,10 +1053,10 @@ nav a:hover { font-weight: 600; color: var(--fg); }
   margin-top: var(--space-sm);
 }
 
-.about-text a { color: #C4653A; }
-.about-text a:hover { color: #D4956A; }
+.about-text a { color: var(--accent); }
+.about-text a:hover { color: var(--accent-hover); }
 
-.about-text strong { color: #F5F2EC; }
+.about-text strong { color: var(--fg); }
 
 /* ---- Footer ---- */
 footer {
@@ -1934,7 +1928,7 @@ footer {
       <div class="about-text reveal">
         <p>From sketch to factory floor.</p>
         <p>I grew up in a carpentry shop in Argentina. Trained as an electromechanical technician, then studied industrial design. Every resource counted — there were never big budgets. That taught me to solve problems with what's available and still make something worth keeping.</p>
-        <p>Today I work between art and industry — furniture, lamps, products, objects. 10+ international awards including Red Dot Best of the Best and iF Design.</p>
+        <p>Today I work between art and industry — furniture, lamps, products, objects. 10+ international awards including iF Design.</p>
         <p><strong>What I do:</strong> Furniture design, product design, CMF, 3D rendering, prototyping. From first idea to production-ready files.</p>
         <p>Based in Barcelona. Co-founder of <a href="https://watif.design" target="_blank" rel="noopener">Watif</a> & <a href="https://borde.studio" target="_blank" rel="noopener">Borde</a>.</p>
       </div>
