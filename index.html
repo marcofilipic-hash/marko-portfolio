@@ -1629,10 +1629,14 @@ footer {
   margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
 }
 .ed-hero-img {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
+  position: absolute;
+  width: 110%; height: 110%;
+  top: -5%; left: -5%;
   object-fit: cover; object-position: center top;
+  transition: transform 0.3s ease-out;
 }
+.parallax-wrap { position: relative; overflow: hidden; }
+.parallax-video { transition: transform 0.3s ease-out; }
 .ed-hero-overlay {
   position: absolute; inset: 0;
   background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.15) 40%, transparent 70%);
@@ -1871,8 +1875,8 @@ footer {
 </div>
 
 <!-- Encastre slow motion -->
-<div class="ed-full-image">
-  <video autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover">
+<div class="ed-full-image parallax-wrap">
+  <video class="parallax-video" autoplay muted loop playsinline style="width:110%;height:110%;object-fit:cover;position:absolute;top:-5%;left:-5%">
     <source src="images/encuentros-encastre.mp4" type="video/mp4">
   </video>
 </div>
@@ -2643,6 +2647,32 @@ document.querySelectorAll('nav a[href^="#"]').forEach(link => {
       }, 100);
     } else {
       document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+
+// Parallax cursor effect on videos
+const heroVideo = document.querySelector('.ed-hero-img');
+const parallaxVideos = document.querySelectorAll('.parallax-video');
+
+document.addEventListener('mousemove', (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 2; // -1 to 1
+  const y = (e.clientY / window.innerHeight - 0.5) * 2;
+  const shift = 15; // max pixels of movement
+
+  // Hero video
+  if (heroVideo) {
+    const heroRect = heroVideo.closest('.ed-hero')?.getBoundingClientRect();
+    if (heroRect && heroRect.top < window.innerHeight && heroRect.bottom > 0) {
+      heroVideo.style.transform = `translate(${x * shift}px, ${y * shift}px)`;
+    }
+  }
+
+  // Encastre and other parallax videos
+  parallaxVideos.forEach(vid => {
+    const rect = vid.closest('.parallax-wrap')?.getBoundingClientRect();
+    if (rect && rect.top < window.innerHeight && rect.bottom > 0) {
+      vid.style.transform = `translate(${x * shift}px, ${y * shift}px)`;
     }
   });
 });
