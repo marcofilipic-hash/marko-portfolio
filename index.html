@@ -2651,30 +2651,26 @@ document.querySelectorAll('nav a[href^="#"]').forEach(link => {
   });
 });
 
-// Parallax cursor effect on videos
-const heroVideo = document.querySelector('.ed-hero-img');
-const parallaxVideos = document.querySelectorAll('.parallax-video');
+// Scroll parallax on videos
+const parallaxEls = document.querySelectorAll('.ed-hero-img, .parallax-video');
+const speed = 0.15; // how much slower the video moves vs scroll (0 = fixed, 1 = normal)
 
-document.addEventListener('mousemove', (e) => {
-  const x = (e.clientX / window.innerWidth - 0.5) * 2; // -1 to 1
-  const y = (e.clientY / window.innerHeight - 0.5) * 2;
-  const shift = 30; // max pixels of movement
-
-  // Hero video
-  if (heroVideo) {
-    const heroRect = heroVideo.closest('.ed-hero')?.getBoundingClientRect();
-    if (heroRect && heroRect.top < window.innerHeight && heroRect.bottom > 0) {
-      heroVideo.style.transform = `translate(${x * shift}px, ${y * shift}px)`;
-    }
-  }
-
-  // Encastre and other parallax videos
-  parallaxVideos.forEach(vid => {
-    const rect = vid.closest('.parallax-wrap')?.getBoundingClientRect();
-    if (rect && rect.top < window.innerHeight && rect.bottom > 0) {
-      vid.style.transform = `translate(${x * shift}px, ${y * shift}px)`;
-    }
+function updateParallax() {
+  parallaxEls.forEach(el => {
+    const container = el.closest('.ed-hero') || el.closest('.parallax-wrap');
+    if (!container) return;
+    const rect = container.getBoundingClientRect();
+    // Only process if visible
+    if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+    // How far the container center is from viewport center
+    const center = rect.top + rect.height / 2;
+    const viewCenter = window.innerHeight / 2;
+    const offset = (center - viewCenter) * speed;
+    el.style.transform = `translateY(${offset}px)`;
   });
-});
+}
+
+window.addEventListener('scroll', updateParallax, { passive: true });
+updateParallax();
 
 </script>
